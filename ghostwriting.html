@@ -106,6 +106,20 @@ body::after{content:""; position:fixed; inset:0; pointer-events:none; z-index:50
   .shots button{width:230px; height:300px}
   .end.band{padding:14vh 0 12vh}
 }
+/* Numbers band: every result from the voices below, in one place. */
+.nums{padding:8px 0 64px}
+.nums .label{font-family:var(--serif); font-style:italic; font-size:clamp(26px,3.6vw,36px); color:var(--red); margin:0 0 6px}
+.nums .lead{display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 18px; padding:22px 0 26px; border-bottom:1px solid var(--line)}
+.nums .lead b{font-family:var(--serif); font-weight:400; font-size:clamp(72px,13vw,150px); line-height:.9; color:var(--paper)}
+.nums .lead span{color:var(--soft); max-width:360px}
+.grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); border-left:1px solid var(--line)}
+.stat{padding:22px 18px 20px; border-right:1px solid var(--line); border-bottom:1px solid var(--line)}
+.stat b{white-space:nowrap; display:block; font-family:var(--serif); font-weight:400; font-size:clamp(36px,5.4vw,54px); line-height:1; color:var(--red)}
+.stat p{margin-top:8px; font-size:14px; color:var(--paper); line-height:1.4}
+@media (max-width:480px){ .stat{padding:20px 14px 18px} .stat b{font-size:31px} }
+.stat small{display:block; margin-top:6px; font-size:12px; color:var(--dim)}
+@media (min-width:820px){ .grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (min-width:1024px){ .grid{grid-template-columns:repeat(4,minmax(0,1fr))} .nums{padding:0 0 80px} }
 </style>
 </head>
 <body>
@@ -125,6 +139,11 @@ body::after{content:""; position:fixed; inset:0; pointer-events:none; z-index:50
     <figure class="me"><img src="gw/devi.jpg" alt="Devi at a podcast desk, smiling, mic in front of her" width="700" height="840"></figure>
   </section>
 
+  <section class="nums" aria-label="Results">
+    <p class="label">Numbers, delivered time and again</p>
+    <div class="lead"><b>750K+</b><span>impressions across six accounts I have written for. Here is where they came from.</span></div>
+    <div class="grid"><div class="stat"><b>₹20L</b><p>in sales from LinkedIn, in 3 months. A third of the company's revenue.</p><small>Sharad Arora · Ethera</small></div><div class="stat"><b>170K</b><p>impressions on the very first post.</p><small>Yashvanthraa · X</small></div><div class="stat"><b>156K</b><p>impressions from six Reddit posts.</p><small>Gaurav Gupta · VERTE</small></div><div class="stat"><b>145K</b><p>LinkedIn post impressions.</p><small>Karishma Devnani · LinkedIn</small></div><div class="stat"><b>135K</b><p>impressions in under 30 days.</p><small>Karishma Devnani · X</small></div><div class="stat"><b>119K</b><p>impressions on one post.</p><small>Karishma Devnani · LinkedIn</small></div><div class="stat"><b>100K</b><p>impressions in month one, starting from zero.</p><small>SparX · X</small></div><div class="stat"><b>75K</b><p>impressions on another post that week.</p><small>Karishma Devnani · LinkedIn</small></div><div class="stat"><b>45K</b><p>people read one post.</p><small>Shraddha Sheth · LinkedIn</small></div><div class="stat"><b>700 → 10K</b><p>followers.</p><small>Karishma Devnani · LinkedIn</small></div><div class="stat"><b>0 → 307</b><p>followers from a single post.</p><small>Yashvanthraa · X</small></div><div class="stat"><b>3,965</b><p>people checked out her profile.</p><small>Karishma Devnani · LinkedIn</small></div></div>
+  </section>
   <section class="voices band">
     <p class="label">A few people I've sounded like</p>
     <div class="v">
