@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Numbers · option A</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap">
+<style>
+:root{--ink:#160d0d;--red:#de0f3f;--paper:#f5f5dc;--soft:#cfc6b8;--dim:#8f8079;--line:#33272a;--serif:"Instrument Serif",Georgia,serif;--sans:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--ink);color:var(--paper);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding:22px 0}
+.label{font-family:var(--serif);font-style:italic;font-size:clamp(26px,3.6vw,38px);color:var(--red);margin:8vh 0 4px}
+.chip{display:block;height:auto;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.pad{height:40vh}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.board{display:grid;gap:28px;margin-top:18px}
+@media(min-width:900px){.board{grid-template-columns:1.1fr 1fr;align-items:start}}
+.scr{position:sticky;top:20px}
+.big{font-family:var(--serif);font-size:clamp(90px,17vw,200px);line-height:.85;color:var(--paper);letter-spacing:-.02em}
+.cap{color:var(--soft);margin:10px 0 18px;min-height:3em;max-width:420px;transition:opacity .25s}
+.proofs{display:flex;flex-direction:column;gap:10px;min-height:130px}
+.proofs img{max-width:min(100%,380px);opacity:0;transform:translateY(12px) rotate(-1deg);transition:opacity .4s,transform .4s}
+.proofs img.in{opacity:1;transform:none}
+.proofs img:nth-child(2).in{transform:rotate(1deg) translateX(18px)}
+.none{font-size:13px;color:var(--dim)}
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.rows li{display:flex;align-items:center;gap:16px;padding:16px 6px;border-bottom:1px solid var(--line);cursor:pointer;position:relative;transition:padding .25s,background .25s}
+.rows li:hover,.rows li.on{background:rgba(222,15,63,.07);padding-left:16px}
+.rows li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:var(--red);transition:width .25s}
+.rows li.on::before{width:3px}
+.rows b{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.6vw,50px);color:var(--red);min-width:3.2em;line-height:1}
+.rows span{font-size:14px}.rows small{display:block;color:var(--dim);font-size:12px}
+.rows .eye{margin-left:auto;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.meter{height:3px;background:var(--line);margin:0 0 18px;border-radius:2px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--red);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+
+</style></head><body><div class="wrap"><div class="tag">Option A · Scoreboard: one big counter, tap a row to swap in its number and proof</div>
+<p class="label">Numbers, delivered time and again</p>
+<div class="board"><div class="scr"><div class="big" id="big">0</div><div class="meter"><i id="meter"></i></div><p class="cap" id="cap">impressions across six accounts I have written for. Tap any row to see its real screenshot.</p><div class="proofs" id="proofs"></div></div>
+<ul class="rows" id="rows"><li data-i="0"><b>640K</b><span>impressions in a year<small>Karishma Devnani · LinkedIn</small></span><em class="eye">Proof</em></li><li data-i="1"><b>288K</b><span>impressions in a year<small>Shraddha Sheth · LinkedIn</small></span><em class="eye">Proof</em></li><li data-i="2"><b>260K</b><span>views across 31 posts<small>Gaurav Gupta · VERTE · Reddit</small></span><em class="eye">Proof</em></li><li data-i="3"><b>170K</b><span>impressions on the very first post<small>Yashvanthraa · X</small></span><em class="eye">Proof</em></li><li data-i="4"><b>135K</b><span>impressions in under 30 days<small>Karishma Devnani · X</small></span><em class="eye"></em></li><li data-i="5"><b>130K+</b><span>impressions in month one<small>SparX · X</small></span><em class="eye"></em></li></ul></div><div class="pad"></div></div><script>var D=[{"who": "Karishma Devnani", "plat": "LinkedIn", "n": 640000, "disp": "640K", "what": "impressions in a year", "sub": "196K people reached", "proof": ["karishma-li-impr", "karishma-li-reach"]}, {"who": "Shraddha Sheth", "plat": "LinkedIn", "n": 288000, "disp": "288K", "what": "impressions in a year", "sub": "119K people reached", "proof": ["shraddha-impr", "shraddha-reach"]}, {"who": "Gaurav Gupta \u00b7 VERTE", "plat": "Reddit", "n": 260000, "disp": "260K", "what": "views across 31 posts", "sub": "biggest post: 46K", "proof": ["gaurav-46k"]}, {"who": "Yashvanthraa", "plat": "X", "n": 170000, "disp": "170K", "what": "impressions on the very first post", "sub": "0 to 307 followers", "proof": ["yashu-166k"]}, {"who": "Karishma Devnani", "plat": "X", "n": 135000, "disp": "135K", "what": "impressions in under 30 days", "sub": "first 300 followers", "proof": []}, {"who": "SparX", "plat": "X", "n": 130000, "disp": "130K+", "what": "impressions in month one", "sub": "starting from zero", "proof": []}];
+function fmt(n,end){ if(n>=1e6) return (n/1e6).toFixed(1).replace(/\.0$/,"")+"M"; if(n>=1e3) return Math.round(n/1e3)+"K"; return ""+n; }
+var STILL=location.hash==='#still';
+function countUp(el,to,suffix,ms){ var t0=null; ms=STILL?1:(ms||1400); function f(t){ if(!t0)t0=t; var p=Math.min(1,(t-t0)/ms); p=1-Math.pow(1-p,3); el.textContent=fmt(Math.round(to*p))+(p===1?suffix:""); if(p<1) requestAnimationFrame(f); } requestAnimationFrame(f); }
+function onView(el,fn){ new IntersectionObserver(function(es,o){ es.forEach(function(e){ if(e.isIntersecting){ fn(); o.disconnect(); } }); },{threshold:.4}).observe(el); }
+var big=document.getElementById("big"),cap=document.getElementById("cap"),pr=document.getElementById("proofs"),meter=document.getElementById("meter"),cur=0,total=1623000;
+function animTo(to,suffix){ var from=cur,t0=null; function f(t){ if(!t0)t0=t; var p=STILL?1:Math.min(1,(t-t0)/700); p=1-Math.pow(1-p,3); cur=Math.round(from+(to-from)*p); big.textContent=fmt(cur)+(p===1?suffix:""); if(p<1) requestAnimationFrame(f);} requestAnimationFrame(f); }
+function show(i){ var d=D[i]; document.querySelectorAll("#rows li").forEach(function(l){ l.classList.toggle("on", +l.dataset.i===i); });
+  animTo(d.n, d.disp.indexOf("+")>-1?"+":""); meter.style.width=(d.n/total*100)+"%";
+  cap.innerHTML=d.what+", "+d.sub+".<br><span style=\"color:var(--dim)\">"+d.who+" · "+d.plat+"</span>";
+  pr.innerHTML = d.proof.length ? d.proof.map(function(p){ return '<img class="chip" src="gw/proof/'+p+'.png" alt="Screenshot: '+d.who+'">'; }).join("") : '<p class="none">Screenshot coming soon.</p>';
+  setTimeout(function(){ pr.querySelectorAll("img").forEach(function(im,k){ setTimeout(function(){ im.classList.add("in"); },k*120); }); },30); }
+document.querySelectorAll("#rows li").forEach(function(l){ l.addEventListener("click",function(){ show(+l.dataset.i); }); l.addEventListener("mouseenter",function(){ if(matchMedia("(hover:hover)").matches) show(+l.dataset.i); }); });
+onView(big,function(){ animTo(total,"+"); meter.style.width="100%"; setTimeout(function(){ show(0); },STILL?50:2200); });</script></body></html>
