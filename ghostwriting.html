@@ -106,20 +106,36 @@ body::after{content:""; position:fixed; inset:0; pointer-events:none; z-index:50
   .shots button{width:230px; height:300px}
   .end.band{padding:14vh 0 12vh}
 }
-/* Numbers band: every result from the voices below, in one place. */
+/* Numbers: the ledger. Total, a split bar, then one row per account with the real screenshot. */
 .nums{padding:8px 0 64px}
 .nums .label{font-family:var(--serif); font-style:italic; font-size:clamp(26px,3.6vw,36px); color:var(--red); margin:0 0 6px}
-.nums .lead{display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 18px; padding:22px 0 26px; border-bottom:1px solid var(--line)}
+.nums .lead{display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 18px; padding:22px 0 22px}
 .nums .lead b{font-family:var(--serif); font-weight:400; font-size:clamp(72px,13vw,150px); line-height:.9; color:var(--paper)}
 .nums .lead span{color:var(--soft); max-width:360px}
-.grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); border-left:1px solid var(--line)}
-.stat{padding:22px 18px 20px; border-right:1px solid var(--line); border-bottom:1px solid var(--line)}
-.stat b{white-space:nowrap; display:block; font-family:var(--serif); font-weight:400; font-size:clamp(36px,5.4vw,54px); line-height:1; color:var(--red)}
-.stat p{margin-top:8px; font-size:14px; color:var(--paper); line-height:1.4}
-@media (max-width:480px){ .stat{padding:20px 14px 18px} .stat b{font-size:31px} }
-.stat small{display:block; margin-top:6px; font-size:12px; color:var(--dim)}
-@media (min-width:820px){ .grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
-@media (min-width:1024px){ .grid{grid-template-columns:repeat(4,minmax(0,1fr))} .nums{padding:0 0 80px} }
+.split{display:flex; height:14px; border-radius:3px; overflow:hidden; gap:2px; margin:4px 0 10px}
+.split i{display:block; height:100%}
+.split-key{display:flex; flex-wrap:wrap; gap:6px 16px; font-size:12px; color:var(--dim); margin-bottom:30px}
+.split-key span{display:inline-flex; align-items:center; gap:6px}
+.split-key i{width:9px; height:9px; border-radius:2px; display:inline-block}
+.ledger{list-style:none; margin:0; padding:0; border-top:1px solid var(--line)}
+.ledger li{display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"n p" "t p"; gap:4px 16px; align-items:center; padding:18px 0; border-bottom:1px solid var(--line)}
+.ledger .n{grid-area:n; font-family:var(--serif); font-size:clamp(40px,6vw,64px); line-height:1; color:var(--red); white-space:nowrap}
+.ledger .t{grid-area:t; font-size:14px; color:var(--paper); line-height:1.45}
+.ledger .t small{display:block; margin-top:3px; font-size:12px; color:var(--dim)}
+.proof{grid-area:p; justify-self:end; display:flex; flex-direction:column; align-items:center; gap:6px; padding:0; border:0; background:none; color:var(--dim); font:inherit; font-size:11px; letter-spacing:.04em; text-transform:uppercase; cursor:zoom-in}
+.proof span{display:block; width:96px; height:72px; border:1px solid var(--line); border-radius:6px; overflow:hidden; background:#fff; transition:border-color .2s}
+.proof img{width:100%; height:100%; object-fit:cover; object-position:top left; display:block}
+.proof:hover span{border-color:var(--red)} .proof:hover{color:var(--paper)}
+.proof.none{cursor:default; text-transform:none; letter-spacing:0; font-size:12px; max-width:96px; text-align:center}
+.also{margin-top:34px}
+.also h3{font-family:var(--serif); font-style:italic; font-weight:400; font-size:24px; color:var(--paper); margin:0 0 10px}
+.also .ledger .n{font-size:clamp(30px,4.2vw,42px)}
+@media (min-width:820px){
+  .ledger li{grid-template-columns:200px minmax(0,1fr) auto; grid-template-areas:"n t p"; gap:24px; padding:20px 0}
+  .also .ledger li{grid-template-columns:200px minmax(0,1fr) auto}
+  .proof span{width:120px; height:84px}
+}
+@media (min-width:1024px){ .nums{padding:0 0 80px} }
 </style>
 </head>
 <body>
@@ -141,8 +157,11 @@ body::after{content:""; position:fixed; inset:0; pointer-events:none; z-index:50
 
   <section class="nums" aria-label="Results">
     <p class="label">Numbers, delivered time and again</p>
-    <div class="lead"><b>1.6M+</b><span>impressions across six accounts I have written for. Here is where they came from.</span></div>
-    <div class="grid"><div class="stat"><b>₹20L</b><p>in sales from LinkedIn, in 3 months. A third of the company's revenue.</p><small>Sharad Arora · Ethera</small></div><div class="stat"><b>640K</b><p>LinkedIn impressions in a year. 196K people reached.</p><small>Karishma Devnani · LinkedIn</small></div><div class="stat"><b>288K</b><p>LinkedIn impressions in a year. 119K people reached.</p><small>Shraddha Sheth · LinkedIn</small></div><div class="stat"><b>260K</b><p>views across 31 Reddit posts.</p><small>Gaurav Gupta · VERTE</small></div><div class="stat"><b>170K</b><p>impressions on the very first post.</p><small>Yashvanthraa · X</small></div><div class="stat"><b>135K</b><p>impressions in under 30 days.</p><small>Karishma Devnani · X</small></div><div class="stat"><b>130K+</b><p>impressions in month one, starting from zero.</p><small>SparX · X</small></div><div class="stat"><b>119K</b><p>impressions on one post.</p><small>Karishma Devnani · LinkedIn</small></div><div class="stat"><b>75K</b><p>impressions on the post before it.</p><small>Karishma Devnani · LinkedIn</small></div><div class="stat"><b>45K</b><p>people read one post.</p><small>Shraddha Sheth · LinkedIn</small></div><div class="stat"><b>245 → 10K</b><p>followers.</p><small>Karishma Devnani · LinkedIn</small></div><div class="stat"><b>0 → 307</b><p>followers from a single post.</p><small>Yashvanthraa · X</small></div><div class="stat"><b>3,965</b><p>people checked out her profile.</p><small>Karishma Devnani · LinkedIn</small></div></div>
+    <div class="lead"><b>1.6M+</b><span>impressions across six accounts I have written for. Tap a thumbnail to see the real screenshot.</span></div>
+    <div class="split" role="img" aria-label="How the 1.6M splits across the six accounts"><i style="flex:640;background:#de0f3f" title="Karishma Devnani · LinkedIn: 640K"></i><i style="flex:288;background:#b10c33" title="Shraddha Sheth · LinkedIn: 288K"></i><i style="flex:260;background:#f5f5dc" title="Gaurav Gupta · Reddit: 260K"></i><i style="flex:170;background:#e9b9a8" title="Yashvanthraa · X: 170K"></i><i style="flex:135;background:#8f0b29" title="Karishma Devnani · X: 135K"></i><i style="flex:130;background:#a8958d" title="SparX · X: 130K"></i></div>
+    <div class="split-key"><span><i style="background:#de0f3f"></i>Karishma LinkedIn · 640K</span><span><i style="background:#b10c33"></i>Shraddha LinkedIn · 288K</span><span><i style="background:#f5f5dc"></i>Gaurav Reddit · 260K</span><span><i style="background:#e9b9a8"></i>Yashvanthraa X · 170K</span><span><i style="background:#8f0b29"></i>Karishma X · 135K</span><span><i style="background:#a8958d"></i>SparX X · 130K</span></div>
+    <ul class="ledger"><li><b class="n">640K</b><p class="t">LinkedIn impressions, and 196K people reached.<small>Karishma Devnani · LinkedIn · Nov 2025 to Dec 2026</small></p><button type="button" class="proof" data-src="gw/proof-karishma-li.jpg" aria-label="See the screenshot: LinkedIn analytics for Karishma Devnani: 640,307 impressions, 196,416 members reached"><span><img src="gw/proof-karishma-li.jpg" alt="LinkedIn analytics for Karishma Devnani: 640,307 impressions, 196,416 members reached" loading="lazy"></span>See proof</button></li><li><b class="n">288K</b><p class="t">LinkedIn impressions, and 119K people reached.<small>Shraddha Sheth · LinkedIn · Nov 2025 to Dec 2026</small></p><button type="button" class="proof" data-src="gw/proof-shraddha.jpg" aria-label="See the screenshot: LinkedIn analytics for Shraddha Sheth: 287,833 impressions, 119,449 members reached"><span><img src="gw/proof-shraddha.jpg" alt="LinkedIn analytics for Shraddha Sheth: 287,833 impressions, 119,449 members reached" loading="lazy"></span>See proof</button></li><li><b class="n">260K</b><p class="t">views across 31 Reddit posts. The biggest one pulled 46K.<small>Gaurav Gupta · VERTE · Reddit</small></p><button type="button" class="proof" data-src="gw/proof-gaurav.jpg" aria-label="See the screenshot: Reddit post by Gaurav Gupta with 46K views"><span><img style="object-position:left bottom" src="gw/proof-gaurav.jpg" alt="Reddit post by Gaurav Gupta with 46K views" loading="lazy"></span>See proof</button></li><li><b class="n">170K</b><p class="t">impressions on the very first post. 0 to 307 followers from it.<small>Yashvanthraa · New Religion · X</small></p><button type="button" class="proof" data-src="gw/yashu-3.jpg" aria-label="See the screenshot: X post by Yashvanthraa with 166K views"><span><img style="object-position:left bottom" src="gw/yashu-3.jpg" alt="X post by Yashvanthraa with 166K views" loading="lazy"></span>See proof</button></li><li><b class="n">135K</b><p class="t">impressions in under 30 days, and her first 300 followers.<small>Karishma Devnani · X</small></p><span class="proof none">Screenshot on request</span></li><li><b class="n">130K+</b><p class="t">impressions in month one, starting from zero.<small>SparX · X</small></p><span class="proof none">Screenshot on request</span></li></ul>
+    <div class="also"><h3>And a few more</h3><ul class="ledger"><li><b class="n">₹20L</b><p class="t">in sales from LinkedIn in 3 months. A third of the company's revenue.<small>Sharad Arora · Ethera</small></p><span class="proof none">Screenshot on request</span></li><li><b class="n">119K</b><p class="t">impressions on one post.<small>Karishma Devnani · LinkedIn</small></p><button type="button" class="proof" data-src="gw/karishma-17.jpg" aria-label="See the screenshot: LinkedIn post by Karishma Devnani with 119K impressions"><span><img src="gw/karishma-17.jpg" alt="LinkedIn post by Karishma Devnani with 119K impressions" loading="lazy"></span>See proof</button></li><li><b class="n">75K</b><p class="t">impressions on the post before it.<small>Karishma Devnani · LinkedIn</small></p><button type="button" class="proof" data-src="gw/karishma-18.jpg" aria-label="See the screenshot: LinkedIn post by Karishma Devnani with 75K impressions"><span><img src="gw/karishma-18.jpg" alt="LinkedIn post by Karishma Devnani with 75K impressions" loading="lazy"></span>See proof</button></li><li><b class="n">245 → 10K</b><p class="t">LinkedIn followers.<small>Karishma Devnani · LinkedIn</small></p><span class="proof none">Screenshot on request</span></li><li><b class="n">45K</b><p class="t">people read one post.<small>Shraddha Sheth · LinkedIn</small></p><span class="proof none">Screenshot on request</span></li></ul></div>
   </section>
   <section class="voices band">
     <p class="label">A few people I've sounded like</p>
@@ -213,7 +232,7 @@ body::after{content:""; position:fixed; inset:0; pointer-events:none; z-index:50
 <script>
 (function(){
   var d=document.getElementById("lb"), im=d.querySelector("img");
-  document.querySelectorAll(".shots button").forEach(function(b){
+  document.querySelectorAll(".shots button, button.proof").forEach(function(b){
     b.addEventListener("click", function(){ im.src=b.dataset.src; im.alt=b.querySelector("img").alt; d.showModal(); d.scrollTop=0; });
   });
   d.querySelector(".x").addEventListener("click", function(){ d.close(); });
